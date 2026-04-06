@@ -1,0 +1,97 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* KitchenPro B2B Design Tokens — OKLCH */
+    /* #FFFFFF white */
+    --background: 1 0 0;
+    /* #1A1A1A near-black headings */
+    --foreground: 0.145 0 0;
+    /* #FFFFFF white cards */
+    --card: 1 0 0;
+    --card-foreground: 0.145 0 0;
+    /* popovers */
+    --popover: 1 0 0;
+    --popover-foreground: 0.145 0 0;
+    /* #0055CC primary blue */
+    --primary: 0.452 0.183 261.5;
+    --primary-foreground: 1 0 0;
+    /* #F5F5F5 light grey */
+    --secondary: 0.966 0 0;
+    --secondary-foreground: 0.145 0 0;
+    /* #F5F5F5 muted */
+    --muted: 0.966 0 0;
+    /* #4A4A4A body text */
+    --muted-foreground: 0.38 0 0;
+    /* accent same as primary */
+    --accent: 0.452 0.183 261.5;
+    --accent-foreground: 1 0 0;
+    /* destructive red */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 1 0 0;
+    /* #E5E5E5 borders */
+    --border: 0.899 0 0;
+    --input: 0.899 0 0;
+    --ring: 0.452 0.183 261.5;
+    /* badge colors */
+    --badge-green: 0.528 0.152 151.7;
+    --badge-charcoal: 0.22 0 0;
+    --badge-blue: 0.452 0.183 261.5;
+    /* chart */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    /* sidebar */
+    --sidebar: 0.966 0 0;
+    --sidebar-foreground: 0.145 0 0;
+    --sidebar-primary: 0.452 0.183 261.5;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.94 0 0;
+    --sidebar-accent-foreground: 0.145 0 0;
+    --sidebar-border: 0.899 0 0;
+    --sidebar-ring: 0.452 0.183 261.5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-inter;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+/* Product card hover image zoom */
+.product-card-image {
+  transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.product-card:hover .product-card-image {
+  transform: scale(1.05);
+}
+
+/* Price range track styling */
+.range-track {
+  height: 4px;
+  background: oklch(var(--border));
+  border-radius: 2px;
+  position: relative;
+}
+
+/* Custom checkbox accent */
+input[type="checkbox"] {
+  accent-color: oklch(var(--primary));
+}
+
+/* Smooth transitions for all interactive elements */
+a,
+button {
+  transition: opacity 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
